@@ -1,8 +1,5 @@
 #!/bin/zsh
 
-# remove any pre-existing fasta files
-rm -f sample*.fa
-
 # for each sample out of A B C and D
 for sample in A B C D; do
 
