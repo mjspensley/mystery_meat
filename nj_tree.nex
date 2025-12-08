@@ -1,0 +1,8 @@
+#NEXUS
+Begin Taxa;
+ Dimensions NTax=20;
+ TaxLabels Eubalaena_glacialis Eubalaena_japonica Geochelone_elegans Eretmochelys_imbricata Caretta_caretta Chelonia_mydas Sample_D Callorhinchus_capensis Thunnus_obesus Thunnus_atlanticus Thunnus_albacares Thunnus_thynnus Thunnus_maccoyii Sample_C Eubalaena_australis Sample_A Delphinapterus_leucas Sample_B Grampus_griseus Lagenorhynchus_albirostris;
+End;
+Begin Trees;
+ Tree tree1=(((Eubalaena_glacialis:-0.00944,(Eubalaena_japonica:-0.01766,(((Geochelone_elegans:-0.00040,(Eretmochelys_imbricata:0.00053,(Caretta_caretta:0.00048,Chelonia_mydas:0.00173)Inner7:0.00080)Inner8:0.00183)Inner9:0.00239,Sample_D:0.05288)Inner10:0.02409,(Callorhinchus_capensis:0.03371,(Thunnus_obesus:-0.00594,(Thunnus_atlanticus:-0.01108,(Thunnus_albacares:-0.02078,(Thunnus_thynnus:-0.03912,(Thunnus_maccoyii:-0.03138,Sample_C:0.06813)Inner1:0.03739)Inner2:0.02078)Inner3:0.01108)Inner4:0.00594)Inner5:0.04089)Inner6:0.02262)Inner11:0.01169)Inner12:0.00944)Inner15:0.00419,(Eubalaena_australis:-0.00928,Sample_A:0.01144)Inner16:0.00265)Inner17:0.00162,(Delphinapterus_leucas:0.00895,Sample_B:0.00923)Inner14:0.00390,(Grampus_griseus:0.00234,Lagenorhynchus_albirostris:0.00170)Inner13:0.00699)Inner18:0.00000;
+End;

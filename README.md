@@ -13,6 +13,7 @@ This analysis pipeline takes unknown sample DNA sequences from FASTQ files and p
 For the sake of simplicity, all required scripts and files can be found in the main repository folder. However, additional websites are required for the completion of the pipeline.
 
 NCBI BLAST: https://blast.ncbi.nlm.nih.gov/Blast.cgi
+
 EMBL-EBI Job Dispatchr: https://www.ebi.ac.uk/jdispatcher/msa
 
 ## Installation and usage instructions
@@ -38,21 +39,22 @@ pip install biopython
 
 Please see https://biopython.org/wiki/Download for further guidance on installation and usage.
 
+
 ### Usage instructions
 
-1. Unzip `samples.zip` and ensure FASTQ files are in the correct format, this being `sampleX_partY.FASTQ` where X is a letter (A-D) and Y is a number (1-3).
+1. Unzip `samples.zip` and ensure FASTQ files are in the correct format, this being `sampleX_partY.FASTQ`, where X is a letter (A-D) and Y is a number (1-3).
 
 2. Run the `concatenate_sequences.sh` shell script. This will loop over each FASTQ file, extract the nucleotide sequences and concatenate parts 1-3 together into one sequence per sample A-D.
 
-3. Navigate to NCBI BLAST website (https://blast.ncbi.nlm.nih.gov/Blast.cgi) and use each concatenated sample sequence to BLAST against the NCBI Nucelotide Collection. Select 3-5 phylogenetically diverse BLAST hits and download aligned sequences. Keep only the aligned sequence with the highest E value, percentage coverage, and percentage identity for each BLAST result.
+3. Navigate to the NCBI BLAST website (https://blast.ncbi.nlm.nih.gov/Blast.cgi) and use each concatenated sample sequence to BLAST against the NCBI Nucelotide Collection. Select 3-5 phylogenetically diverse BLAST hits and download aligned sequences. Keep only the aligned sequence with the highest E value, percentage coverage, and percentage identity for each BLAST result.
 
-For the full list of reference sequences used in this analysis see `homologs.fa`.
+    `homologs.fa` contains the reference sequences used in this anaylsis.
 
 4. Identify the oldest evolutionary divergence of your reference sequences and identify a species from the divergence prior to this to be used as an outgroup. Identify the gene being examined (COX-1 in this case) and search NCBI for the sequence of this gene in your outgroup.
 
-In this analysis, Callorhinchus capensis was used as an outgroup, the nucleotide sequence of which can be found in `outgroup.fa`.
+    In this analysis, Callorhinchus capensis was selected as the outgroup, the nucleotide sequence for which can be found in `outgroup.fa`.
 
-5. Run the `translate_sequences.py` python script. This will loop over all fasta files in the directory, extract the nucleotide sequences and translate them in all three reading frames into amino acid sequences, dividing each into sequence into a collection of fragments separated by a stop codons and storing the longest fragment found in any reading frame for each nucleotide sequence. The longest amino acid sequence for the samples, homologs and outgroup are then written to a new fasta `translated.fa`.
+5. Run the `translate_sequences.py` python script. This will loop over all fasta files in the directory, extract the nucleotide sequences and translate them in all three forward reading frames into amino acid sequences, dividing each into sequence into a collection of fragments separated by a stop codons and storing the longest fragment found in any reading frame for each nucleotide sequence. The longest amino acid sequence for the samples, homologs and outgroup are then written to a new fasta `translated.fa`.
 
 6. Run the `clean_headers.sh` shell script. This cleans and standardises the translated sequence headers, so that all headers either show ">Sample_X" or ">Genus_species".
 
