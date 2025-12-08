@@ -1,4 +1,4 @@
-# mystery_meat
+# Mystery meat
 
 ## Project overview
 
